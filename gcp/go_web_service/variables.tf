@@ -174,7 +174,7 @@ variable "request_timeout_seconds" {
 
 variable "max_instance_request_concurrency" {
   type        = number
-  description = "How many requests one instance serves at once before Cloud Run sends the next to another. Cloud Run's ceiling, 1000, as a Go service handles many at once; lower where each request may hold much memory, such as a download held whole while it is written."
+  description = "How many requests an instance serves at once. The service runs one instance at most, so this is the whole service's ceiling: a request past it waits for one to end, and is refused with 429 if none does in time. Cloud Run's ceiling, 1000, as a Go service handles many at once; lower where each request may hold much memory and nothing else bounds it."
   default     = 1000
 
   validation {
