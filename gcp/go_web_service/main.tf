@@ -56,9 +56,8 @@ resource "google_cloud_run_v2_service" "service" {
   }
 
   template {
-    service_account = var.existing_service_account_email != "" ? var.existing_service_account_email : google_service_account.service_account[0].email
-    // The maximum number. Go services should be able to handle a lot of concurrent requests.
-    max_instance_request_concurrency = 1000
+    service_account                  = var.existing_service_account_email != "" ? var.existing_service_account_email : google_service_account.service_account[0].email
+    max_instance_request_concurrency = var.max_instance_request_concurrency
 
     execution_environment = var.execution_environment != "" ? var.execution_environment : null
 

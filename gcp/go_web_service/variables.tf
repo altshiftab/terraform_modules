@@ -172,6 +172,17 @@ variable "request_timeout_seconds" {
   }
 }
 
+variable "max_instance_request_concurrency" {
+  type        = number
+  description = "How many requests one instance serves at once before Cloud Run sends the next to another. Cloud Run's ceiling, 1000, as a Go service handles many at once; lower where each request may hold much memory, such as a download held whole while it is written."
+  default     = 1000
+
+  validation {
+    condition     = var.max_instance_request_concurrency >= 1 && var.max_instance_request_concurrency <= 1000 && floor(var.max_instance_request_concurrency) == var.max_instance_request_concurrency
+    error_message = "max_instance_request_concurrency must be a whole number between 1 and 1000, Cloud Run's limits."
+  }
+}
+
 variable "binary_authorization" {
   type        = bool
   description = "Whether the service is enrolled in the project's Binary Authorization policy. What enrolment means is the policy's to decide: under a dry-run policy every deploy is admitted and the ones that would have been refused are logged, and under an enforced one they are refused."
